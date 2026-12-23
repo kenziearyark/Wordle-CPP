@@ -112,7 +112,6 @@ private:
 public:
     void Start() {
         int numGuess=1;
-        std::cout << Word << " : DEBUG\n";
         std::cout << "=== Welcome to Wordle! ===\n";
         while (true) {
             std::string guess;
