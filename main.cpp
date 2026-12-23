@@ -7,6 +7,7 @@
 #include <curl/curl.h>
 #include <iostream>
 #include <nlohmann/json.hpp>
+#include <stdexcept>
 
 class gameMain {
 private:
