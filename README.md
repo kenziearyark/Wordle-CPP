@@ -33,11 +33,14 @@ To build the project, you need:
 
 ## Building
 
-If the source file is named `main.cpp`, compile it with:
+The CMake project requires CMake 3.16 or newer, along with the dependencies listed above. Configure and build it with:
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -lcurl -o wordle
+cmake -S . -B build
+cmake --build build
 ```
+
+Run the executable with `./build/wordle` on Linux and macOS.
 
 ## Possible future improvements
 
