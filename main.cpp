@@ -123,7 +123,9 @@ public:
             std::string guess;
             if (numGuess > 6) {std::cout << "You ran out of guesses! Better luck next time."; break;}
             std::cout << "Enter your "<< numGuess << suffix(numGuess) << " guess\n > "; std::cin >> guess;
-            if (guess.length() == 5) {
+            if (guess.length() == 5 && std::all_of(guess.begin(), guess.end(), [](unsigned char c) {
+                    return std::isalpha(c);
+                })) {
                 makeUppercase(guess);
                 if (guess == Word) {
                     std::cout << "You guessed it the "<< numGuess << suffix(numGuess) << " time! The word was indeed " << Word << '!';
@@ -138,7 +140,7 @@ public:
                                 << guess[4] << hints(4) << '\n';
                 }
 
-            } else {std::cout << "Please enter a 5-character word.\n";}
+            } else {std::cout << "Please enter a 5-letter word using A-Z only.\n";}
         }
         
     }
