@@ -115,7 +115,7 @@ public:
         std::cout << "=== Welcome to Wordle! ===\n";
         while (true) {
             std::string guess;
-            if (numGuess > 5) {std::cout << "You ran out of guesses! Better luck next time."; break;}
+            if (numGuess > 6) {std::cout << "You ran out of guesses! Better luck next time."; break;}
             std::cout << "Enter your "<< numGuess << suffix(numGuess) << " guess\n > "; std::cin >> guess;
             if (guess.length() == 5) {
                 makeUppercase(guess);
