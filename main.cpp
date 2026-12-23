@@ -1,6 +1,7 @@
 #include <cctype>
 #include <cstdint>
 #include <algorithm>
+#include <array>
 #include <cstdio>
 #include <string>
 #include <curl/curl.h>
@@ -75,23 +76,28 @@ private:
     
     std::string Word = getWord();
     
-    // correct location
-    void isitCorrect(std::string g) {
-        std::cout << " Hints :\n";
-        // correct position
-        for (int i=0; i<5; i++) {
-            if (g[i] == Word[i]) {
+    // Match exact positions first, then use each remaining answer letter once.
+    void isitCorrect(const std::string& guess) {
+        std::array<int, 256> remaining{};
+        for (int i = 0; i < 5; ++i) {
+            if (guess[i] == Word[i]) {
                 correct[i] = '2';
+            } else {
+                ++remaining[static_cast<unsigned char>(Word[i])];
             }
         }
-        // wrong position
-        for (int i=0; i<5; i++) {
-            if (g[i] == Word[i]) continue;
-            for (int j=0; j<5; j++) {
-                if (g[i] == Word[j] && i != j) correct[i] = '1';
+
+        for (int i = 0; i < 5; ++i) {
+            if (correct[i] == '2') continue;
+            const auto letter = static_cast<unsigned char>(guess[i]);
+            if (remaining[letter] > 0) {
+                correct[i] = '1';
+                --remaining[letter];
+            } else {
+                correct[i] = 0;
             }
         }
-    };
+    }
 
     void resetCorrect() {
         for (int i=0; i<5; i++) {
