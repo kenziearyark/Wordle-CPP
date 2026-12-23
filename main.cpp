@@ -122,7 +122,11 @@ public:
         while (true) {
             std::string guess;
             if (numGuess > 6) {std::cout << "You ran out of guesses! Better luck next time."; break;}
-            std::cout << "Enter your "<< numGuess << suffix(numGuess) << " guess\n > "; std::cin >> guess;
+            std::cout << "Enter your "<< numGuess << suffix(numGuess) << " guess\n > ";
+            if (!(std::cin >> guess)) {
+                std::cout << "\nInput ended; exiting the game.\n";
+                break;
+            }
             if (guess.length() == 5 && std::all_of(guess.begin(), guess.end(), [](unsigned char c) {
                     return std::isalpha(c);
                 })) {
